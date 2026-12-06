@@ -8,7 +8,7 @@ line = "Apps straight from their developers, checked before every install: the S
 points = [
   "GitHub, GitLab, Codeberg, F-Droid and IzzyOnDroid in one list",
   "Fast HTTP/3 checks of all your apps at the same time",
-  "2.7 MB, with no native code, no WebView and no dynamic code",
+  "2.5 MB, with no native code, no WebView and no dynamic code",
 ]
 platforms = ["Android 15+"]
 license = "GPL-3.0"

@@ -7,7 +7,7 @@ line = "Push mail without Google. One IMAP IDLE connection for each account brin
 points = [
   "Blocks remote images, tracking pixels and link trackers",
   "Shows the real domain behind each link and flags faked senders",
-  "Its own IMAP, SMTP and MIME code, in a 4.5 MB app",
+  "Its own IMAP, SMTP and MIME code, in a 4.1 MB app",
 ]
 platforms = ["Android 15+"]
 license = "GPL-3.0"

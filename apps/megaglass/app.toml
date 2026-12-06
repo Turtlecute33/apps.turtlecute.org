@@ -10,9 +10,9 @@ points = [
   "Video seeks play at once, with no wait of up to 36 s",
 ]
 note = "Alpha software. Not made or endorsed by MEGA."
-platforms = ["Android 15+", "macOS 26+"]
+platforms = ["Android 15+", "macOS 26+", "arm64"]
 license = "GPL-3.0"
-asks = "network, photos and videos for camera uploads"
+asks = "network, photos and videos for camera uploads, all files (optional)"
 talks = "MEGA"
 based_on = "MEGA SDK"
 repo = "Turtlecute33/MegaGlass-Android"

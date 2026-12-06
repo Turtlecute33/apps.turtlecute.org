@@ -29,7 +29,8 @@
 }
 
 html {
-  background: radial-gradient(120% 60% at 50% -10%, var(--light), transparent 70%) var(--paper);
+  min-height: 100%;
+  background: radial-gradient(120% 60% at 50% -10%, var(--light), transparent 70%) no-repeat var(--paper);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -37,15 +38,16 @@ html {
 
 body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 
-.p dl, .get, .brew, .who, .kind, .pl span {
+.p dl, .get, .brew, .meta, .who, .kind, .pl span {
   font: 400 .75rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* ---------------------------------------------------------- title */
 
-.top { padding: clamp(2.5rem, 9vh, 6.5rem) var(--pad) clamp(1.5rem, 5vh, 3.5rem); }
+.top { padding: clamp(3rem, 12vh, 8rem) var(--pad) clamp(2.5rem, 8vh, 5rem); }
 .who { margin: 0; color: var(--mute); letter-spacing: .02em; }
-.top h1 { margin: .15em 0 0; font: 400 clamp(2.6rem, 7.5vw, 6.4rem)/1 R, Georgia, serif; letter-spacing: -.02em; }
+.top h1 { max-width: 8.5em; margin: .3em 0 0; font: 400 clamp(2.6rem, 7vw, 5.8rem)/1.02 R, Georgia, serif; letter-spacing: -.02em; }
+.intro { max-width: 34em; margin: 1.4rem 0 0; color: var(--mute); font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.45; }
 .top h1 span { display: inline-block; animation: develop .7s steps(1, end) both; animation-delay: calc(var(--i) * 120ms + 120ms); }
 
 /* ---------------------------------------------------------- the wall
@@ -157,6 +159,7 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 
 .pl b { font: 400 clamp(1.1rem, 8.5cqi, 2.7rem)/1 R, Georgia, serif; letter-spacing: -.01em; }
 .pl span { opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl i { font-style: normal; }
 
 .pl::after {
   content: "";
@@ -175,7 +178,7 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 
 @container (max-width: 13rem) {
   .pl { padding: .45em .6em .5em; border-radius: 9px; }
-  .pl span { display: none; }
+  .pl i { display: none; }
 }
 
 .hit {
@@ -284,11 +287,12 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
   100% { transform: rotateY(360deg); }
 }
 
-/* Without hover, one square turns at a time, forever. */
+/* Without hover, one square turns at a time, forever: turned 1.4 s after its start, back at 7 s,
+   round at 8.4 s. The percentages are of the 42 s loop below. */
 @keyframes turn-loop {
   0% { transform: rotateY(0); }
-  4%, 20% { transform: rotateY(180deg); }
-  24%, 100% { transform: rotateY(360deg); }
+  3.33%, 16.67% { transform: rotateY(180deg); }
+  20%, 100% { transform: rotateY(360deg); }
 }
 
 /* Across the label in whole pixels, a pause, about turn, and back. */
@@ -342,8 +346,8 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 }
 
 @media (hover: none) and (prefers-reduced-motion: no-preference) {
-  /* 35s = 10 squares (9 apps and the wall label) × 3.5s. */
-  .flip { animation: turn-loop 35s cubic-bezier(.65, 0, .25, 1) infinite both; animation-delay: calc(var(--i) * 3.5s + 1.5s); }
+  /* 42s = 12 squares (11 apps and the wall label) × 3.5s. */
+  .flip { animation: turn-loop 42s cubic-bezier(.65, 0, .25, 1) infinite both; animation-delay: calc(var(--i) * 3.5s + 1.5s); }
 }
 
 /* ---------------------------------------------------------- close-up */
@@ -395,20 +399,23 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 .sc > .shot { position: relative; align-self: stretch; margin: .9rem; border-radius: 18px; }
 .sc > .shot::before { content: ""; display: block; padding-top: 100%; }
 
-.info { display: flex; flex-direction: column; padding: 1.6rem 1.6rem 1.5rem .6rem; }
+.info { display: flex; flex-direction: column; padding: 2rem 2rem 1.8rem 1rem; }
 
 .info header { display: grid; grid-template-columns: auto 1fr; gap: .9rem; align-items: center; padding-right: 2.6rem; }
 .pi { width: 3rem; height: 3rem; border-radius: .8rem; box-shadow: 0 0 0 1px var(--line); }
 .p h2 { margin: 0; font: 400 clamp(1.8rem, 3.4vw, 2.5rem)/1 R, Georgia, serif; letter-spacing: -.015em; }
 .kind { margin: .3rem 0 0; color: var(--mute); }
-.line { margin: 1.2rem 0 0; font-size: 1.15rem; line-height: 1.38; text-wrap: pretty; }
+.line { margin: 1.5rem 0 0; font-size: 1.15rem; line-height: 1.4; text-wrap: pretty; }
+/* In a close-up: the lead is one sentence, the text under it tells a new visitor what the app is. */
+.p:not(#about) .line { font-size: 1.3rem; line-height: 1.3; }
+.text { margin: .7rem 0 0; color: color-mix(in oklab, var(--ink) 80%, var(--paper)); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
 
 /* The highlights: what this app does better than the one it replaces. */
-.pts { display: grid; gap: .3rem; margin: .9rem 0 0; padding: 0; list-style: none; font-size: .95rem; line-height: 1.35; }
+.pts { display: grid; gap: .45rem; margin: 1.1rem 0 0; padding: 0; list-style: none; font-size: .95rem; line-height: 1.4; }
 .pts li { position: relative; padding-left: 1.15rem; text-wrap: pretty; }
 .pts li::before { content: ""; position: absolute; left: .1rem; top: .5em; width: .42rem; height: .42rem; border-radius: 50%; background: var(--c); }
 .bio { margin: .75rem 0 0; font-size: .95rem; line-height: 1.45; text-wrap: pretty; }
-.note { margin: .9rem 0 0; color: var(--mute); font-size: .8rem; line-height: 1.4; }
+.note { margin: .6rem 0 0; color: var(--mute); font-size: .8rem; line-height: 1.4; }
 
 .x {
   position: absolute;
@@ -430,7 +437,7 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 .x svg { width: .7rem; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
 .x:hover, .x:focus-visible { background: var(--ink); color: var(--paper); outline: 0; }
 
-.get { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 0; }
+.get { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.8rem 0 0; }
 
 .get a {
   display: inline-flex;
@@ -445,7 +452,7 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 }
 
 .get a::after { content: "↓"; }
-.get a.src::after, .get a.zap::after, .get a.gh::after { content: "↗"; }
+.get a.zap::after, .get a.gh::after { content: "↗"; }
 .get small { color: var(--mute); font-size: inherit; }
 .get a:hover, .get a:focus-visible { background: color-mix(in oklab, var(--c) 12%, transparent); box-shadow: 0 0 0 1px var(--c) inset; outline: 0; }
 .get a:first-child { background: var(--ink); color: var(--paper); box-shadow: none; }
@@ -461,10 +468,16 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 .brew { display: block; margin: .7rem 0 0; color: var(--mute); user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
 .brew::before { content: "or  "; white-space: pre; }
 
-.p dl { margin: auto 0 0; padding-top: 1.4rem; }
-.p dl div { display: grid; grid-template-columns: 6.2rem 1fr; padding: .26rem 0; border-top: 1px solid var(--line); }
+.p dl { margin: auto 0 0; padding-top: 2rem; }
+.p dl div { display: grid; grid-template-columns: 7rem 1fr; padding: .38rem 0; border-top: 1px solid var(--line); }
 .p dt { color: var(--mute); }
 .p dd { margin: 0; }
+
+/* What the app needs, the licence and the code: one quiet line at the foot of the close-up. */
+.meta { margin: auto 0 0; padding-top: 1.8rem; color: var(--mute); }
+.meta a { color: var(--ink); white-space: nowrap; text-underline-offset: .2em; text-decoration-color: var(--line); }
+.meta a::after { content: " ↗"; }
+.meta a:hover, .meta a:focus-visible { color: var(--c); text-decoration-color: currentColor; outline: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   .p:popover-open h2 { animation: develop .7s steps(1, end) both .12s; }
@@ -475,9 +488,10 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 @keyframes rise { from { opacity: 0; translate: 0 14%; } to { opacity: 1; translate: none; } }
 
 @media (max-width: 46rem) {
+  .p:not(#about) .line { font-size: 1.2rem; }
   .sc { grid-template-columns: 1fr; }
   .sc > .shot { margin: .6rem .6rem 0; }
-  .info { padding: 1.2rem 1.2rem 1.3rem; }
+  .info { padding: 1.4rem 1.3rem 1.5rem; }
   .x { top: 1.1rem; right: 1.1rem; }
 }
 

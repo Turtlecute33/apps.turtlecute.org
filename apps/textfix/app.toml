@@ -3,16 +3,15 @@ noun = "proofreader"
 category = "DesktopEnhancementApplication"
 order = 8
 color = "#3A36C4"
-line = "A “fix my text” key for your whole computer. Press it in any text box and the text comes back correct, in place. One undo brings back the original."
-points = [
-  "Native and small: 1 MB on a Mac, 6 MB on Windows",
-  "Your own OpenRouter or PayPerQ key, zero data retention first",
-  "Refuses password fields and terminals, and never logs your text",
+line = "A “fix my text” key for your whole computer."
+text = "Write in any app, press the shortcut, and an AI model rewrites the text into clear, correct writing in the same language, in place. One undo brings back the original. It uses your own OpenRouter or PayPerQ key: no account and no subscription."
+points = [  # short pitches, a few words each
+  "Tiny and native",
+  "Never logs your text",
+  "Skips password fields",
 ]
 platforms = ["macOS 13+", "Windows", "Linux"]
 license = "GPL-3.0"
-asks = "Accessibility on macOS, one global hotkey"
-talks = "OpenRouter or PayPerQ, only with your key"
 repo = "Turtlecute33/TextFix"
 brew = "turtlecute33/tap/textfix"
 

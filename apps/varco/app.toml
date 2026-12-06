@@ -4,17 +4,15 @@ category = "DeveloperApplication"
 order = 2
 color = "#8839EF"
 backdrop = "#1E1E2E"
-line = "SSH with keys that cannot be stolen. They stay in the phone's secure chip or on your YubiKey, and post-quantum key exchange comes first."
-points = [
-  "ML-KEM and sntrup761 first. No SHA-1, CBC or ssh-rsa",
-  "Termux terminal: vim, tmux and htop, with sessions that stay open",
-  "No HTTP requests at all, in a 3.5 MB app",
+line = "An SSH app to work on your servers from your phone."
+text = "SSH lets you log in to a computer from far away, such as a home server or a VPS, and type commands on it. Varco keeps your login keys in the phone's secure chip or on a YubiKey, where no app can copy them, and it runs vim, tmux and htop like a real terminal."
+points = [  # short pitches, a few words each
+  "Post-quantum encryption",
+  "Sessions that stay connected",
+  "Makes no web requests",
 ]
 platforms = ["Android 15+"]
 license = "GPL-3.0"
-asks = "network, local network, NFC (YubiKey), biometrics"
-talks = "your SSH servers"
-based_on = "Termux terminal engine"
 repo = "Turtlecute33/Varco"
 zapstore = "app.varco"
 

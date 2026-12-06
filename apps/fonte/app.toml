@@ -4,16 +4,15 @@ category = "UtilitiesApplication"
 order = 5
 size = "l"                    # l = large square; medium if absent
 color = "#1B6E7A"
-line = "Apps straight from their developers, checked before every install: the SHA-256 digest and the pinned signing certificate must match."
-points = [
-  "GitHub, GitLab, Codeberg, F-Droid and IzzyOnDroid in one list",
-  "Fast HTTP/3 checks of all your apps at the same time",
-  "2.5 MB, with no native code, no WebView and no dynamic code",
+line = "Keeps the Android apps that you install from outside an app store up to date."
+text = "Many open-source apps are not in the Play Store: you get them from GitHub, F-Droid or the developer, and then you must look for updates yourself. Fonte does it for you, and before each install it checks that the file is unchanged and signed by the same developer."
+points = [  # short pitches, a few words each
+  "Updates in the background",
+  "GitHub, F-Droid and more in one list",
+  "Imports your Obtainium list",
 ]
 platforms = ["Android 15+"]
 license = "GPL-3.0"
-asks = "network, install and update apps, see installed apps"
-talks = "only the sources you add"
 repo = "Turtlecute33/Fonte"
 zapstore = "app.fonte"
 

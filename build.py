@@ -65,7 +65,7 @@ def releases(repo):
         _releases[repo] = []
         if not OFFLINE:
             request = urllib.request.Request(
-                f"https://api.github.com/repos/{repo}/releases?per_page=20",
+                f"https://api.github.com/repos/{repo}/releases?per_page=100",
                 headers={"Accept": "application/vnd.github+json", "User-Agent": "apps.turtlecute.org build"},
             )
             token = os.environ.get("GITHUB_TOKEN")
@@ -81,22 +81,32 @@ def releases(repo):
 
 def resolve(download):
     """The newest non-draft release asset that matches the pattern, or a link to the releases page.
-    An APK is not a download from this site: its link opens the release on GitHub (`page` is true)."""
+    An APK is not a download from this site: its link opens the release on GitHub (`page` is true).
+    `repo` can be a list: the first repo with a match wins (a new repo first, then the archived one).
+    None: the releases were read and no release has the file yet, so the site shows no button."""
     pattern = re.compile(download["asset"])
-    for release in releases(download["repo"]):
-        if release.get("draft"):
-            continue
-        for asset in release.get("assets", []):
-            if pattern.search(asset["name"]):
-                page = asset["name"].endswith(".apk")
-                return {
-                    "url": release["html_url"] if page else asset["browser_download_url"],
-                    "size": asset["size"],
-                    "version": release["tag_name"].lstrip("v"),
-                    "pre": release.get("prerelease", False),
-                    "page": page,
-                }
-    return {"url": f"https://github.com/{download['repo']}/releases", "size": None, "version": None, "pre": False,
+    repos = download["repo"] if isinstance(download["repo"], list) else [download["repo"]]
+    read = False
+    for repo in repos:
+        found = releases(repo)
+        read = read or bool(found)
+        for release in found:
+            if release.get("draft"):
+                continue
+            for asset in release.get("assets", []):
+                if pattern.search(asset["name"]):
+                    page = asset["name"].endswith(".apk")
+                    return {
+                        "url": release["html_url"] if page else asset["browser_download_url"],
+                        "size": asset["size"],
+                        # Tags can have a platform prefix (macos-v0.2.12) or not (v0.2.11).
+                        "version": re.sub(r"^[a-z]+-", "", release["tag_name"]).lstrip("v"),
+                        "pre": release.get("prerelease", False),
+                        "page": page,
+                    }
+    if read:
+        return None
+    return {"url": f"https://github.com/{repos[0]}/releases", "size": None, "version": None, "pre": False,
             "page": True}
 
 
@@ -154,14 +164,15 @@ def tile(app, i):
     """One square on the wall: the logo in front, the app's screens behind, a glass label on top."""
     slug = app["slug"]
     names = [p.split()[0] for p in app["platforms"] if p not in ("arm64", "x86_64")]  # "Android 15+" -> "Android"
-    kind = f'{app["noun"]} · ' + (" / ".join(names) if len(names) <= 2 else f"{len(names)} platforms")
+    where = " / ".join(names) if len(names) <= 2 else f"{len(names)} platforms"
+    kind = f'{esc(app["noun"])}<i> · {esc(where)}</i>'  # a small square shows only the noun
     return (
         f'<article class="tile t-{slug}{" l" if app.get("size") == "l" else ""}" style="{colours(app)};--i:{i}">'
         f'<div class="frame"><div class="turn"><div class="flip">'
         f'<div class="face front"><span class="lg">{use(slug, "logo")}</span></div>'
         f'<div class="face back shot" aria-hidden="true">{app["shot"].strip()}</div>'
         f"</div></div>"
-        f'<p class="pl"><b>{esc(app["name"])}</b><span>{esc(kind)}</span></p>'
+        f'<p class="pl"><b>{esc(app["name"])}</b><span>{kind}</span></p>'
         f'<button class="hit" popovertarget="{slug}" aria-label="{esc(app["name"])}, {esc(app["noun"])}"'
         f' data-umami-event="open-app" data-umami-event-app="{esc(app["name"])}"></button>'
         f"</div></article>"
@@ -170,19 +181,14 @@ def tile(app, i):
 
 def panel(app):
     slug = app["slug"]
-    downloads = [(d, resolve(d)) for d in app.get("download", [])]
-    version = next((r["version"] for _, r in downloads if r["version"]), None)
-    pre = next((r["pre"] for _, r in downloads if r["version"]), False)
-
-    facts = [("Runs on", " · ".join(app["platforms"])), ("Asks for", app["asks"]), ("Talks to", app["talks"])]
-    if app.get("based_on"):
-        facts.append(("Built on", app["based_on"]))
-    release = " · ".join(x for x in [version and (version + (" pre-release" if pre else "")), app["license"]] if x)
-    facts.append(("Release", release))
-    dl = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in facts)
+    downloads = [(d, r) for d in app.get("download", []) if (r := resolve(d))]
 
     # data-umami-event*: Umami counts each click as an event with these properties (see README).
     track = f'data-umami-event-app="{esc(app["name"])}"'
+
+    # The buttons are only for getting the app. One small line under them: what it needs, and the code.
+    meta = (f'<p class="meta">{esc(" · ".join(app["platforms"]))} · open source, {esc(app["license"])} · '
+            f'<a href="https://github.com/{esc(app["repo"])}" data-umami-event="source" {track}>Source code</a></p>')
     gh = ' class="gh"'
     links = "".join(
         f'<a href="{esc(r["url"])}"{gh if r["page"] else ""} data-umami-event="download" {track} '
@@ -192,7 +198,6 @@ def panel(app):
     )
     if app.get("zapstore"):
         links += f'<a href="{esc(zapstore(app))}" class="zap" data-umami-event="zapstore" {track}>Zapstore</a>'
-    links += f'<a href="https://github.com/{esc(app["repo"])}" class="src" data-umami-event="source" {track}>Source</a>'
     brew = f'<code class="brew">brew install --cask {esc(app["brew"])}</code>' if app.get("brew") else ""
     points = "".join(f"<li>{esc(p)}</li>" for p in app.get("points", []))
     points = f'<ul class="pts">{points}</ul>' if points else ""
@@ -205,8 +210,8 @@ def panel(app):
         f'<figure class="shot" aria-hidden="true">{app["shot"].strip()}</figure>'
         f'<div class="info"><header>{use(slug, "pi")}<div><h2 id="{slug}-t">{esc(app["name"])}</h2>'
         f'<p class="kind">{esc(app["noun"])}</p></div></header>'
-        f'<p class="line">{esc(app["line"])}</p>{points}'
-        f'<nav class="get">{links}</nav>{brew}<dl>{dl}</dl>{note}</div></div></section>'
+        f'<p class="line">{esc(app["line"])}</p><p class="text">{esc(app["text"])}</p>{points}'
+        f'<nav class="get">{links}</nav>{brew}{meta}{note}</div></div></section>'
     )
 
 
@@ -234,11 +239,11 @@ def jsonld(site, apps):
     me = {"@id": base + "#me"}
     items = []
     for i, app in enumerate(apps, 1):
-        downloads = [resolve(d) for d in app.get("download", [])]
+        downloads = [r for d in app.get("download", []) if (r := resolve(d))]
         item = {
             "@type": "SoftwareApplication",
             "name": app["name"],
-            "description": app["line"],
+            "description": f'{app["line"]} {app["text"]}',
             "applicationCategory": app["category"],
             "operatingSystem": ", ".join(p for p in app["platforms"] if p not in ("arm64", "x86_64")),
             "url": f"https://github.com/{app['repo']}",
@@ -274,7 +279,7 @@ def llms(site, apps):
     lines += ["## Apps", ""]
     for app in apps:
         lines.append(f"- [{app['name']}](https://github.com/{app['repo']}): {app['noun']} for "
-                     f"{', '.join(app['platforms'])}, {app['license']}. {app['line']}")
+                     f"{', '.join(app['platforms'])}, {app['license']}. {app['line']} {app['text']}")
         lines += [f"  - {p}" for p in app.get("points", [])]
         if app.get("zapstore"):
             lines.append(f"  - On Zapstore: {zapstore(app)}")
@@ -329,6 +334,7 @@ def main():
         "{{about}}": about(site, apps, turtle),
         "{{count}}": str(len(apps)),
         "{{lead}}": lead,
+        "{{intro}}": esc(site["intro"]),
         "{{wall}}": wall,
         "{{panels}}": panels,
         "{{handle}}": esc(site["handle"]),

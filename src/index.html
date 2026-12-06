@@ -31,8 +31,9 @@
 <body>
 {{sprite}}
 <header class="top">
-<p class="who">{{handle}} · {{tagline}}</p>
+<p class="who">{{handle}}</p>
 <h1>{{lead}}</h1>
+<p class="intro">{{intro}}</p>
 </header>
 <main class="wall">
 <div class="grid">
@@ -42,7 +43,7 @@
 <div class="face front"><div class="walk">{{turtle}}</div></div>
 <div class="face back shot" aria-hidden="true">{{about}}</div>
 </div></div>
-<p class="pl"><b>{{handle}}</b><span>about · links</span></p>
+<p class="pl"><b>{{handle}}</b><span>the developer</span></p>
 <button class="hit" popovertarget="about" aria-label="About {{handle}}" data-umami-event="open-about"></button>
 </div>
 </aside>
@@ -57,7 +58,7 @@
 <p class="kind">{{role}}</p></div></header>
 {{bio}}
 <nav class="get">{{links}}</nav>
-<dl><div><dt>Apps</dt><dd>{{count}}, all open source</dd></div><div><dt>This page</dt><dd>{{weight}}</dd></div><div><dt>Talks to</dt><dd>{{domain}}, umami.priorato.org (visit counts)</dd></div></dl></div>
+<dl><div><dt>Apps</dt><dd>{{count}}, all open source</dd></div><div><dt>This page</dt><dd>{{weight}}</dd></div><div><dt>Connects to</dt><dd>{{domain}}, umami.priorato.org (visit counts)</dd></div></dl></div>
 </div>
 </section>
 </body>

@@ -5,18 +5,16 @@ order = 3
 size = "l"                    # l = large square; medium if absent
 color = "#FF6025"
 backdrop = "#2A1A14"
-line = "The Obscura VPN, tuned for speed. In our test it downloaded about 13× faster than the official app, on 12× less CPU."
-points = [
-  "400 Mbit/s down, against 30 for the official app",
-  "Ping under load of 27–48 ms, not 430–470 ms",
-  "Stealth, Speed or TCP/TLS, on 46 patches to the Rust core",
+line = "A fast Android app for the Obscura VPN."
+text = "Obscura sends your traffic through two servers: the first sees your IP address, the second sees your traffic, and no server sees both. Ombra is an independent app for it, made for speed."
+points = [  # short pitches, a few words each
+  "13× faster than the official app",
+  "12× less CPU",
+  "Stealth mode for strict networks",
 ]
 note = "Not made by Obscura. Estimates from one Pixel on one Wi-Fi network."
 platforms = ["Android 16+", "arm64"]
 license = "GPL-3.0"
-asks = "network, VPN"
-talks = "Obscura VPN"
-based_on = "Obscura Rust core"
 repo = "Turtlecute33/Ombra"
 zapstore = "app.ombra"
 

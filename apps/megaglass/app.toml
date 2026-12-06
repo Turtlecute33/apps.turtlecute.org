@@ -3,28 +3,33 @@ noun = "cloud drive"
 category = "UtilitiesApplication"
 order = 4
 color = "#D21F24"
-line = "MEGA, built for speed and without the tracking: the official engine with desktop transfer settings, and no telemetry on Android."
-points = [
-  "8 parallel connections each way and 8× larger requests",
-  "Hardware AES on every Apple Silicon Mac, not only the M1",
-  "Video seeks play at once, with no wait of up to 36 s",
+line = "A faster, more private app for your MEGA cloud, on Android, Mac and Windows."
+text = "MEGA is a cloud storage service that encrypts your files on your device before upload. MegaGlass is an independent app for it, built on MEGA's own engine, with a native design on each system."
+points = [  # short pitches, a few words each
+  "Desktop-speed transfers",
+  "Instant video seeking",
+  "No telemetry",
 ]
 note = "Alpha software. Not made or endorsed by MEGA."
-platforms = ["Android 15+", "macOS 26+", "arm64"]
+platforms = ["Android 15+ arm64", "macOS 26+ Apple Silicon", "Windows 10 and 11 x64"]
 license = "GPL-3.0"
-asks = "network, photos and videos for camera uploads, all files (optional)"
-talks = "MEGA"
-based_on = "MEGA SDK"
-repo = "Turtlecute33/MegaGlass-Android"
+repo = "Turtlecute33/MegaGlass"
 zapstore = "app.megaglass.android"
 brew = "turtlecute33/tap/megaglass"
 
+# One repo for the three apps. Android releases before the merge are in the archived repo.
 [[download]]
 label = "Android"
-repo = "Turtlecute33/MegaGlass-Android"
+repo = ["Turtlecute33/MegaGlass", "Turtlecute33/MegaGlass-Android"]
 asset = '\.apk$'
 
 [[download]]
 label = "macOS"
-repo = "Turtlecute33/MegaGlass-macOS"
+repo = "Turtlecute33/MegaGlass"
 asset = '\.dmg$'
+
+# No button until the first windows-v release is in the repo.
+[[download]]
+label = "Windows"
+repo = "Turtlecute33/MegaGlass"
+asset = '-windows-.*-setup\.exe$'

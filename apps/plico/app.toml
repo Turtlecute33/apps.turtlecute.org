@@ -1,18 +1,17 @@
 name = "Plico"
-noun = "mail client"
+noun = "email app"
 category = "CommunicationApplication"
 order = 1
 color = "#3F51B5"
-line = "Push mail without Google. One IMAP IDLE connection for each account brings new mail in seconds, with no Firebase and no relay server."
-points = [
-  "Blocks remote images, tracking pixels and link trackers",
-  "Shows the real domain behind each link and flags faked senders",
-  "Its own IMAP, SMTP and MIME code, in a 4.1 MB app",
+line = "Email for Android that arrives in seconds, without Google."
+text = "Plico works with any email account that has IMAP, such as Gmail, Outlook.com or Riseup: type your address and it finds the servers. It keeps one direct connection to your mail server, so it needs no Google push service and no server in the middle."
+points = [  # short pitches, a few words each
+  "Blocks email trackers",
+  "Spots fake senders and links",
+  "Tiny: 4.1 MB",
 ]
 platforms = ["Android 15+"]
 license = "GPL-3.0"
-asks = "network, background push, exact alarm"
-talks = "your mail server"
 repo = "Turtlecute33/Plico"
 zapstore = "app.plico"
 

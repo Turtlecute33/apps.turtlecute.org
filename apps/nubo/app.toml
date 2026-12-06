@@ -1,0 +1,23 @@
+name = "Nubo"
+noun = "encrypted cloud"
+category = "UtilitiesApplication"
+order = 11
+size = "l"                    # l = large square; medium if absent
+color = "#2F5BC9"
+backdrop = "#1F3F94"
+line = "A fast, private Android app for your Filen cloud storage."
+text = "Filen is a cloud storage service, like Google Drive, that encrypts your files so that only you can read them. Nubo is an independent app for it: your drive, photos, notes and chats, encrypted and decrypted on the phone, with no Google services."
+points = [  # short pitches, a few words each
+  "Fast parallel transfers",
+  "Automatic camera upload",
+  "No trackers",
+]
+note = "Unofficial. Not made or endorsed by Filen."
+platforms = ["Android 15+"]
+license = "GPL-3.0"
+repo = "Turtlecute33/nubo"
+
+[[download]]
+label = "Android"
+repo = "Turtlecute33/nubo"
+asset = '\.apk$'

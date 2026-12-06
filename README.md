@@ -24,14 +24,12 @@ order = 1                     # place on the wall
 size = "l"                    # optional: large square (default: medium)
 color = "#3F51B5"             # underline, panel tint, picture background
 backdrop = "#1E1E2E"          # optional: picture background, if not `color`
-line = "The pitch: what the app does better than the app it replaces."
-points = ["Three short highlights", "with numbers from the repo", "one line each"]   # optional
+line = "Email for Android that arrives in seconds, without Google."   # the lead: what it is, one sentence
+text = "Plico works with any email account that has IMAP ..."   # 1-2 sentences for a visitor who knows nothing
+points = ["Blocks email trackers", "Spots fake senders and links", "Tiny: 4.1 MB"]   # optional: short pitches, a few words each
 note = "Not made by …"         # optional: small print under the facts
-platforms = ["Android 15+"]
+platforms = ["Android 15+"]        # in the label and in the small line under the buttons
 license = "GPL-3.0"
-asks = "network, background push"   # permissions, in plain words
-talks = "your mail server"          # where it connects
-based_on = "HeliBoard"              # optional
 repo = "Turtlecute33/Plico"
 brew = "turtlecute33/tap/x"         # optional
 zapstore = "app.plico"              # optional: Android package id; adds a Zapstore button
@@ -43,7 +41,9 @@ asset = '\.apk$'              # regex for the release asset name
 ```
 
 The build gets the version, size and link of each download from the newest release that has a
-matching asset (pre-releases too). An APK is not a download from this site: its button opens the GitHub release, next to
+matching asset (pre-releases too). `repo` can be a list: the first repo with a match wins (MegaGlass:
+the new repo, then the archived one). When no release has a matching asset yet, the close-up shows
+no button for it. An APK is not a download from this site: its button opens the GitHub release, next to
 the Zapstore button.
 
 ## Build
@@ -64,12 +64,18 @@ so a new app release shows on the site within a day.
   Do not put `text-wrap: pretty` on text that runs this animation: together they crash WebKit at
   phone widths.
 - The wall packs large (6×6) and medium (3×3) squares on a 12-column grid; the wall label fills the
-  last gap. With 9 apps, large squares at places 3 and 5 (now Ombra and Fonte) leave no holes on
-  desktop, tablet or phone. Check the wall after you add an app or change `size`.
+  last gap. With 11 apps, large squares at places 3, 5, 10 and 11 (now Ombra, Fonte, Automa and Nubo)
+  leave no holes on desktop, tablet or phone. On desktop the count of medium squares (with the wall
+  label) must be a multiple of 4. Check the wall after you add an app or change `size`.
+- The header is for a visitor who does not know the apps: `handle` (small), `lead` (the title) and
+  `intro` (what the apps are, and what to do) in `site.toml`. The buttons in a close-up are only for
+  getting the app. One small line under them has the platforms, the licence and the source code.
+  The close-up has no table of facts: put what a new visitor must know in `line` and `text`. Explain
+  a service that the app uses (Obscura, Filen, BTCPay Server) in plain words.
 - Search: `title`, `description` and `tagline` in `site.toml` make the search result and the share
   card. The build also writes JSON-LD (the author and one `SoftwareApplication` for each app),
-  `robots.txt`, `sitemap.xml` and `llms.txt`. `src/og.png` is the share image (1200×630); make it
-  again when you add an app.
+  `robots.txt`, `sitemap.xml` and `llms.txt`. `src/og.png` is the share image (1200×630) and shows
+  the header; make it again when you add an app or change the header.
 - Icons are inlined once as `<symbol>`s; the square and the close-up point to them with `<use>`. The UI
   icons for the pictures (`src/glyphs.svg`) go in the same sprite.
 - Draw each picture from the real app: run it in the emulator with made-up data, or use the banner in
@@ -77,9 +83,10 @@ so a new app release shows on the site within a day.
 - The wall label is a square like the apps: `src/turtle.svg` (a 24×10 pixel drawing with two leg frames)
   walks the front, and its close-up (`#about`) holds `role`, the `about` paragraphs and the `[links]` from
   `site.toml`. On touch screens one square
-  turns every 3.5 s; the loop in `src/style.css` is 35 s for 10 squares. Change it when you add an app.
+  turns every 3.5 s; the loop in `src/style.css` is 42 s for 12 squares. When you add an app, change
+  the loop and the percentages in `turn-loop`.
 - Animate `transform`, not `translate`, on an `<svg>`: Chromium keeps `translate` on the main thread.
-- Analytics: Umami (`umami.priorato.org`), no cookies. The script tag, the CSP and the "Talks to" line are
+- Analytics: Umami (`umami.priorato.org`), no cookies. The script tag, the CSP and the "Connects to" line are
   in `src/index.html`. `data-domains` stops counts from local builds. Click events (Umami → Events):
 
   | Event | Properties | Click on |
@@ -87,6 +94,6 @@ so a new app release shows on the site within a day.
   | `open-app` | `app` | a square on the wall |
   | `download` | `app`, `platform` | a download button in a close-up (Android: the GitHub release) |
   | `zapstore` | `app` | the Zapstore button in a close-up |
-  | `source` | `app` | the Source button in a close-up |
+  | `source` | `app` | the "Source code" link in a close-up |
   | `open-about` | | the turtle square |
   | `link` | `to` | a link in the about close-up |

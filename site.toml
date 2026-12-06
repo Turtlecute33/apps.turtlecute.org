@@ -1,10 +1,12 @@
 title = "Open-source privacy apps for Android and Mac · Turtlecute"
 # The search result: about 155 characters, the strongest app first.
-description = "Nine open-source apps by Turtlecute: a faster Obscura VPN client, MEGA without tracking, push mail without Google, post-quantum SSH and more. No trackers."
-tagline = "open-source privacy apps for Android and Mac"   # next to the handle, above the title
-handle = "Turtlecute"
+description = "Eleven open-source apps by Turtlecute: a faster Obscura VPN client, MEGA without tracking, push mail without Google, post-quantum SSH and more. No trackers."
+tagline = "open-source privacy apps"   # the alt text of the share image (src/og.png)
+handle = "Turtlecute"                 # small, above the title
 domain = "apps.turtlecute.org"
-lead = "I build my own"
+lead = "Apps that respect your privacy"   # the title; the build adds the full stop
+# Under the title: what the apps are and what to do. For a visitor who does not know you.
+intro = "Free and open source, for Android, Mac, Windows and Linux, with no ads and no trackers. Open an app to see what it does and how to get it."
 role = "privacy advocate · bitcoiner"   # under the name in the close-up
 
 # The close-up of the wall label: the first paragraph is the large one.

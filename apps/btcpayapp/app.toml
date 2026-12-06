@@ -1,20 +1,19 @@
 name = "btcpayapp"
-noun = "payment terminal"
+noun = "Bitcoin payments"
 category = "FinanceApplication"
 order = 9
 color = "#51B13E"
 backdrop = "#12301C"
-line = "Your BTCPay Server in your pocket: a native point of sale, invoices with refunds, and on-chain and Lightning wallets."
-points = [
-  "A fingerprint or PIN before each send or payout",
-  "Talks only to your server, also over Tor",
-  "No analytics, no push service and no Google",
+line = "Take Bitcoin payments in your shop with your phone."
+text = "BTCPay Server is free, open-source software that a shop runs on its own server to accept Bitcoin, with no payment company in the middle. This app connects to your BTCPay Server: a point of sale for the counter, invoices with refunds, and your on-chain and Lightning wallets."
+points = [  # short pitches, a few words each
+  "Talks only to your server",
+  "Works over Tor",
+  "No Google, no analytics",
 ]
 note = "Unofficial. Not made or endorsed by the BTCPay Server Foundation."
 platforms = ["Android 15+", "arm64"]
 license = "MIT"
-asks = "network, camera for QR codes"
-talks = "your BTCPay server, through Orbot for .onion"
 repo = "Turtlecute33/btcpayapp"
 zapstore = "com.btcpayapp"
 

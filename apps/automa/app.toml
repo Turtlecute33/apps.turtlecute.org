@@ -1,0 +1,23 @@
+name = "Automa"
+noun = "AI coding app"
+category = "DeveloperApplication"
+order = 10
+size = "l"                    # l = large square; medium if absent
+color = "#1B3A4B"
+line = "AI coding agents that run on your phone itself."
+text = "Coding agents such as Claude Code, Codex and opencode read a code project, change it and run commands for you. Automa runs them in a small Linux system inside the app, with git and the GitHub CLI, so you can clone, fix and push code from your phone, with no computer."
+points = [  # short pitches, a few words each
+  "Approve each step with a tap",
+  "Keeps working with the screen off",
+  "Keys encrypted on the phone",
+]
+note = "New software. Not affiliated with opencode, Anthropic or OpenAI."
+platforms = ["Android 15+", "arm64"]
+license = "GPL-3.0"
+repo = "Turtlecute33/Automa"
+zapstore = "app.automa"
+
+[[download]]
+label = "Android"
+repo = "Turtlecute33/Automa"
+asset = '\.apk$'

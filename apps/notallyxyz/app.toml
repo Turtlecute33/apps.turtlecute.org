@@ -1,19 +1,17 @@
 name = "NotallyXYZ"
-noun = "notebook"
+noun = "notes app"
 category = "BusinessApplication"
 order = 7
 color = "#7184D0"
-line = "NotallyX on all your devices: end-to-end encrypted sync to your own server, and native apps for macOS, Windows and Linux."
-points = [
-  "The server never sees your key, text, labels or file names",
-  "No account: one 256-bit key, no email and no password",
-  "Edits sync in seconds, and a conflict keeps both versions",
+line = "A simple notes app that syncs your notes between all your devices, encrypted."
+text = "It is based on NotallyX, a minimal notes app for Android, and adds sync through a server that you run yourself. The server stores only encrypted data, so it never sees your notes. There are also native apps for Mac, Windows and Linux."
+points = [  # short pitches, a few words each
+  "No account, no email",
+  "Edits sync in seconds",
+  "Checklists, labels and reminders",
 ]
 platforms = ["Android 7+", "macOS 26+", "Windows", "Linux"]
 license = "GPL-3.0"
-asks = "microphone for voice notes, alarms for reminders"
-talks = "nothing, or your own server when sync is on"
-based_on = "NotallyX"
 repo = "Turtlecute33/NotallyXYZ"
 zapstore = "com.notallyxyz"
 brew = "turtlecute33/tap/notallyxyz"

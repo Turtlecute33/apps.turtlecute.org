@@ -367,7 +367,7 @@ def main():
     (OUT / "llms.txt").write_text(llms(site, apps))
 
     # The weight line counts what a first visit downloads: the gzipped page, the fonts, the icon.
-    # The Umami script (about 1.5 KB) comes from umami.priorato.org and is not in the count.
+    # The Umami script (about 1.5 KB) comes from s.turtlecute.org and is not in the count.
     # Two passes, because the line is part of the page it measures.
     files = 2 + len(FONTS)
     weight = "{{weight}}"

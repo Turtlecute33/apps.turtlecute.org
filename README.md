@@ -2,7 +2,7 @@
 
 A wall of squares, one per app: the logo in front, the app's screens behind, a glass label on top.
 Click a square for the close-up with downloads; the last square (the turtle) opens the links. Static, no
-JavaScript of its own. The one third-party request is the Umami analytics script (umami.priorato.org).
+JavaScript of its own. The one third-party request is the Umami analytics script (s.turtlecute.org).
 
 ## Add an app
 
@@ -86,7 +86,9 @@ so a new app release shows on the site within a day.
   turns every 3.5 s; the loop in `src/style.css` is 42 s for 12 squares. When you add an app, change
   the loop and the percentages in `turn-loop`.
 - Animate `transform`, not `translate`, on an `<svg>`: Chromium keeps `translate` on the main thread.
-- Analytics: Umami (`umami.priorato.org`), no cookies. The script tag, the CSP and the "Connects to" line are
+- Analytics: Umami, no cookies. The script loads from `s.turtlecute.org`, a first-party alias on the Pangolin
+  server for `umami.priorato.org`: ad blockers block `umami.*/script.js` (EasyPrivacy). Do not go back to
+  `umami.priorato.org`. The script tag, the CSP and the "Connects to" line are
   in `src/index.html`. `data-domains` stops counts from local builds. Click events (Umami → Events):
 
   | Event | Properties | Click on |

@@ -16,6 +16,7 @@ note = "New software. Not made or endorsed by WHOOP. It needs the WHOOP app pair
 platforms = ["Android 15+"]
 license = "GPL-3.0"
 repo = "Turtlecute33/Whoops"
+zapstore = "app.whoops"
 
 [[download]]
 label = "Android"

@@ -1,7 +1,7 @@
 name = "Automa"
 noun = "AI coding app"
 category = "DeveloperApplication"
-order = 10
+order = 11
 size = "l"                    # l = large square; medium if absent
 color = "#1B3A4B"
 line = "AI coding agents that run on your phone itself."

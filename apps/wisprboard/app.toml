@@ -1,7 +1,7 @@
 name = "WisprBoard"
 noun = "voice keyboard"
 category = "UtilitiesApplication"
-order = 6
+order = 7
 color = "#5B6573"
 backdrop = "#2E3238"
 line = "A keyboard for Android that turns your voice into clean written text."

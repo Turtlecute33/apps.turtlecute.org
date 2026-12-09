@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="128" height="128">
+  <title>Whoops</title>
+  <rect x="18" y="18" width="72" height="72" rx="20" fill="#1E1B4B"/>
+  <circle cx="54" cy="54" r="15.33" fill="none" stroke="#E0E7FF" stroke-width="3.33"/>
+  <path d="M50.33 49V59M57.67 49V59" stroke="#E0E7FF" stroke-width="3.67" stroke-linecap="round"/>
+</svg>

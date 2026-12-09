@@ -1,7 +1,7 @@
 name = "btcpayapp"
 noun = "Bitcoin payments"
 category = "FinanceApplication"
-order = 9
+order = 10
 color = "#51B13E"
 backdrop = "#12301C"
 line = "Take Bitcoin payments in your shop with your phone."

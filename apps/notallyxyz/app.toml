@@ -1,7 +1,7 @@
 name = "NotallyXYZ"
 noun = "notes app"
 category = "BusinessApplication"
-order = 7
+order = 8
 color = "#7184D0"
 line = "A simple notes app that syncs your notes between all your devices, encrypted."
 text = "It is based on NotallyX, a minimal notes app for Android, and adds sync through a server that you run yourself. The server stores only encrypted data, so it never sees your notes. There are also native apps for Mac, Windows and Linux."

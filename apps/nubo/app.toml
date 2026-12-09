@@ -1,7 +1,7 @@
 name = "Nubo"
 noun = "encrypted cloud"
 category = "UtilitiesApplication"
-order = 11
+order = 12
 size = "l"                    # l = large square; medium if absent
 color = "#2F5BC9"
 backdrop = "#1F3F94"

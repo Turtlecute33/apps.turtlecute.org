@@ -1,0 +1,23 @@
+name = "Whoops"
+noun = "rest timer"
+category = "HealthApplication"
+order = 6
+size = "l"                    # l = large square; medium if absent
+color = "#4F46E5"
+backdrop = "#3730A3"
+line = "A gym rest timer that you start with a double tap on your WHOOP strap."
+text = "Between two sets you want to rest for a fixed time, without looking at your phone. Whoops listens to the WHOOP 5.0 or MG on your wrist: double tap the strap and the rest starts, and the strap vibrates again when it is time for the next set."
+points = [  # short pitches, a few words each
+  "Works with the screen off",
+  "No account, no internet",
+  "The WHOOP app stays connected",
+]
+note = "New software. Not made or endorsed by WHOOP. It needs the WHOOP app paired with the strap on the same phone."
+platforms = ["Android 15+"]
+license = "GPL-3.0"
+repo = "Turtlecute33/Whoops"
+
+[[download]]
+label = "Android"
+repo = "Turtlecute33/Whoops"
+asset = '\.apk$'

@@ -1,6 +1,6 @@
 title = "Open-source privacy apps for Android and Mac · Turtlecute"
 # The search result: about 155 characters, the strongest app first.
-description = "Eleven open-source apps by Turtlecute: a faster Obscura VPN client, MEGA without tracking, push mail without Google, post-quantum SSH and more. No trackers."
+description = "Twelve open-source apps by Turtlecute: a faster Obscura VPN client, MEGA without tracking, push mail without Google, post-quantum SSH and more. No trackers."
 tagline = "open-source privacy apps"   # the alt text of the share image (src/og.png)
 handle = "Turtlecute"                 # small, above the title
 domain = "apps.turtlecute.org"

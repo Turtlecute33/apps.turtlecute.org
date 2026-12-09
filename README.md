@@ -64,8 +64,8 @@ so a new app release shows on the site within a day.
   Do not put `text-wrap: pretty` on text that runs this animation: together they crash WebKit at
   phone widths.
 - The wall packs large (6×6) and medium (3×3) squares on a 12-column grid; the wall label fills the
-  last gap. With 11 apps, large squares at places 3, 5, 10 and 11 (now Ombra, Fonte, Automa and Nubo)
-  leave no holes on desktop, tablet or phone. On desktop the count of medium squares (with the wall
+  last gap. With 12 apps, large squares at places 3, 5, 6, 11 and 12 (now Ombra, Fonte, Whoops, Automa
+  and Nubo) leave no holes on desktop, tablet or phone. On desktop the count of medium squares (with the wall
   label) must be a multiple of 4. Check the wall after you add an app or change `size`.
 - The header is for a visitor who does not know the apps: `handle` (small), `lead` (the title) and
   `intro` (what the apps are, and what to do) in `site.toml`. The buttons in a close-up are only for
@@ -83,7 +83,7 @@ so a new app release shows on the site within a day.
 - The wall label is a square like the apps: `src/turtle.svg` (a 24×10 pixel drawing with two leg frames)
   walks the front, and its close-up (`#about`) holds `role`, the `about` paragraphs and the `[links]` from
   `site.toml`. On touch screens one square
-  turns every 3.5 s; the loop in `src/style.css` is 42 s for 12 squares. When you add an app, change
+  turns every 3.5 s; the loop in `src/style.css` is 45.5 s for 13 squares. When you add an app, change
   the loop and the percentages in `turn-loop`.
 - Animate `transform`, not `translate`, on an `<svg>`: Chromium keeps `translate` on the main thread.
 - Analytics: Umami, no cookies. The script loads from `s.turtlecute.org`, a first-party alias on the Pangolin

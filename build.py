@@ -10,7 +10,6 @@ one close-up popover per app.
     python3 build.py --offline   # no network; download links go to the releases page
 """
 
-import gzip
 import html
 import json
 import os
@@ -186,16 +185,19 @@ def panel(app):
     # data-umami-event*: Umami counts each click as an event with these properties (see README).
     track = f'data-umami-event-app="{esc(app["name"])}"'
 
-    # The buttons are only for getting the app. One small line under them: what it needs, and the code.
-    meta = (f'<p class="meta">{esc(" · ".join(app["platforms"]))} · open source, {esc(app["license"])} · '
-            f'<a href="https://github.com/{esc(app["repo"])}" data-umami-event="source" {track}>Source code</a></p>')
+    # The buttons are only for getting the app. Each one shows the oldest system that works ("Android 15+");
+    # the full requirement and the file size are in its tooltip.
     gh = ' class="gh"'
-    links = "".join(
-        f'<a href="{esc(r["url"])}"{gh if r["page"] else ""} data-umami-event="download" {track} '
-        f'data-umami-event-platform="{esc(d["label"])}">'
-        f'{esc(d["label"])}<small>{"GitHub" if r["page"] else size(r["size"])}</small></a>'
-        for d, r in downloads
-    )
+    links = ""
+    for d, r in downloads:
+        needs = next((p for p in app["platforms"] if p.split()[0] == d["label"]), d["label"])
+        oldest = re.search(r"\d+\+", needs)
+        tip = f'{needs}, {"on GitHub" if r["page"] else size(r["size"])}'
+        links += (
+            f'<a href="{esc(r["url"])}"{gh if r["page"] else ""} title="{esc(tip)}" data-umami-event="download" '
+            f'{track} data-umami-event-platform="{esc(d["label"])}">'
+            f'{esc(d["label"])}{f" {oldest.group()}" if oldest else ""}</a>'
+        )
     if app.get("zapstore"):
         links += f'<a href="{esc(zapstore(app))}" class="zap" data-umami-event="zapstore" {track}>Zapstore</a>'
     brew = f'<code class="brew">brew install --cask {esc(app["brew"])}</code>' if app.get("brew") else ""
@@ -211,7 +213,7 @@ def panel(app):
         f'<div class="info"><header>{use(slug, "pi")}<div><h2 id="{slug}-t">{esc(app["name"])}</h2>'
         f'<p class="kind">{esc(app["noun"])}</p></div></header>'
         f'<p class="line">{esc(app["line"])}</p><p class="text">{esc(app["text"])}</p>{points}'
-        f'<nav class="get">{links}</nav>{brew}{meta}{note}</div></div></section>'
+        f'<nav class="get">{links}</nav>{brew}{note}</div></div></section>'
     )
 
 
@@ -292,7 +294,8 @@ def llms(site, apps):
 def minify_css(css):
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
-    css = re.sub(r"\s*([{}:;,>])\s*", r"\1", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    css = re.sub(r":\s+", ":", css)  # not the space before a colon: in ".a :is(.b)" it is a combinator
     return css.replace(";}", "}").strip()
 
 
@@ -366,19 +369,8 @@ def main():
     )
     (OUT / "llms.txt").write_text(llms(site, apps))
 
-    # The weight line counts what a first visit downloads: the gzipped page, the fonts, the icon.
-    # The Umami script (about 1.5 KB) comes from s.turtlecute.org and is not in the count.
-    # Two passes, because the line is part of the page it measures.
-    files = 2 + len(FONTS)
-    weight = "{{weight}}"
-    for _ in range(2):
-        text = page.replace("{{weight}}", weight)
-        total = len(gzip.compress(text.encode(), 9)) + sum((OUT / "fonts" / f).stat().st_size for _, _, f in FONTS)
-        total += len(gzip.compress((OUT / "favicon.svg").read_bytes(), 9))
-        weight = f"{total / 1024:.0f} KB · {files} files + Umami analytics"
-    page = page.replace("{{weight}}", weight)
     (OUT / "index.html").write_text(page)
-    print(f"{len(apps)} apps, {weight}")
+    print(f"{len(apps)} apps")
 
 
 if __name__ == "__main__":

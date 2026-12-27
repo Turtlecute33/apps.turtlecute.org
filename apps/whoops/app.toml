@@ -12,7 +12,7 @@ points = [  # short pitches, a few words each
   "No account, no internet",
   "The WHOOP app stays connected",
 ]
-note = "New software. Not made or endorsed by WHOOP. It needs the WHOOP app paired with the strap on the same phone."
+note = "Not made or endorsed by WHOOP. It needs the WHOOP app paired with the strap on the same phone."
 platforms = ["Android 15+"]
 license = "GPL-3.0"
 repo = "Turtlecute33/Whoops"

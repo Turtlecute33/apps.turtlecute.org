@@ -31,7 +31,7 @@
 <body>
 {{sprite}}
 <header class="top">
-<p class="who">{{handle}}</p>
+<button class="who" popovertarget="about" data-umami-event="open-about"><i>{{turtle}}</i><span>Built by <b>{{handle}}</b></span></button>
 <h1>{{lead}}</h1>
 <p class="intro">{{intro}}</p>
 </header>
@@ -57,8 +57,7 @@
 <div class="info"><header><span class="pi">{{turtle}}</span><div><h2 id="about-t">{{handle}}</h2>
 <p class="kind">{{role}}</p></div></header>
 {{bio}}
-<nav class="get">{{links}}</nav>
-<dl><div><dt>Apps</dt><dd>{{count}}, all open source</dd></div><div><dt>This page</dt><dd>{{weight}}</dd></div><div><dt>Connects to</dt><dd>{{domain}}, s.turtlecute.org (visit counts)</dd></div></dl></div>
+<nav class="get">{{links}}</nav></div>
 </div>
 </section>
 </body>

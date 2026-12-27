@@ -10,7 +10,7 @@ points = [  # short pitches, a few words each
   "Instant video seeking",
   "No telemetry",
 ]
-note = "Alpha software. Not made or endorsed by MEGA."
+note = "Not made or endorsed by MEGA."
 platforms = ["Android 15+ arm64", "macOS 26+ Apple Silicon", "Windows 10 and 11 x64"]
 license = "GPL-3.0"
 repo = "Turtlecute33/MegaGlass"

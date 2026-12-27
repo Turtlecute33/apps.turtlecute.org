@@ -27,8 +27,8 @@ backdrop = "#1E1E2E"          # optional: picture background, if not `color`
 line = "Email for Android that arrives in seconds, without Google."   # the lead: what it is, one sentence
 text = "Plico works with any email account that has IMAP ..."   # 1-2 sentences for a visitor who knows nothing
 points = ["Blocks email trackers", "Spots fake senders and links", "Tiny: 4.1 MB"]   # optional: short pitches, a few words each
-note = "Not made by …"         # optional: small print under the facts
-platforms = ["Android 15+"]        # in the label and in the small line under the buttons
+note = "Not made by …"         # optional: small print at the foot of the close-up
+platforms = ["Android 15+"]        # in the label; the oldest version ("15+") goes on the button
 license = "GPL-3.0"
 repo = "Turtlecute33/Plico"
 brew = "turtlecute33/tap/x"         # optional
@@ -67,10 +67,10 @@ so a new app release shows on the site within a day.
   last gap. With 12 apps, large squares at places 3, 5, 6, 11 and 12 (now Ombra, Fonte, Whoops, Automa
   and Nubo) leave no holes on desktop, tablet or phone. On desktop the count of medium squares (with the wall
   label) must be a multiple of 4. Check the wall after you add an app or change `size`.
-- The header is for a visitor who does not know the apps: `handle` (small), `lead` (the title) and
-  `intro` (what the apps are, and what to do) in `site.toml`. The buttons in a close-up are only for
-  getting the app. One small line under them has the platforms, the licence and the source code.
-  The close-up has no table of facts: put what a new visitor must know in `line` and `text`. Explain
+- The header is for a visitor who does not know the apps: "Built by" and the `handle` (opens the about
+  close-up), `lead` (the title) and `intro` (what the apps are, and what to do) in `site.toml`. The buttons
+  in a close-up are only for getting the app; the full requirement and the file size are in the tooltip.
+  The close-up has no line or table of facts: put what a new visitor must know in `line` and `text`. Explain
   a service that the app uses (Obscura, Filen, BTCPay Server) in plain words.
 - Search: `title`, `description` and `tagline` in `site.toml` make the search result and the share
   card. The build also writes JSON-LD (the author and one `SoftwareApplication` for each app),
@@ -80,6 +80,8 @@ so a new app release shows on the site within a day.
   icons for the pictures (`src/glyphs.svg`) go in the same sprite.
 - Draw each picture from the real app: run it in the emulator with made-up data, or use the banner in
   its repo. Do not use personal data. A claim in `line` or `points` must have a source in the app repo.
+- The text spacing uses three steps in `src/style.css`: `--s1` inside a group, `--s2` between parts of a
+  group, `--s3` between groups.
 - The wall label is a square like the apps: `src/turtle.svg` (a 24×10 pixel drawing with two leg frames)
   walks the front, and its close-up (`#about`) holds `role`, the `about` paragraphs and the `[links]` from
   `site.toml`. On touch screens one square
@@ -88,14 +90,13 @@ so a new app release shows on the site within a day.
 - Animate `transform`, not `translate`, on an `<svg>`: Chromium keeps `translate` on the main thread.
 - Analytics: Umami, no cookies. The script loads from `s.turtlecute.org`, a first-party alias on the Pangolin
   server for `umami.priorato.org`: ad blockers block `umami.*/script.js` (EasyPrivacy). Do not go back to
-  `umami.priorato.org`. The script tag, the CSP and the "Connects to" line are
-  in `src/index.html`. `data-domains` stops counts from local builds. Click events (Umami → Events):
+  `umami.priorato.org`. The script tag and the CSP are in
+  `src/index.html`. `data-domains` stops counts from local builds. Click events (Umami → Events):
 
   | Event | Properties | Click on |
   |---|---|---|
   | `open-app` | `app` | a square on the wall |
   | `download` | `app`, `platform` | a download button in a close-up (Android: the GitHub release) |
   | `zapstore` | `app` | the Zapstore button in a close-up |
-  | `source` | `app` | the "Source code" link in a close-up |
-  | `open-about` | | the turtle square |
+  | `open-about` | | the turtle square, or "Built by" in the header |
   | `link` | `to` | a link in the about close-up |

@@ -114,6 +114,16 @@ def zapstore(app):
     return f'https://zapstore.dev/apps/{app["zapstore"]}'
 
 
+def fonte(app):
+    """The add link of Fonte, the owner's app updater: it opens Fonte with the repository of the Android
+    download, and Fonte installs the app and keeps it up to date. None: no Android download, or Fonte itself."""
+    android = next((d for d in app.get("download", []) if d["label"] == "Android"), None)
+    if not android or app["slug"] == "fonte":
+        return None
+    repo = android["repo"] if isinstance(android["repo"], str) else android["repo"][0]
+    return f"https://fonte.turtlecute.org/add/#https://github.com/{repo}"
+
+
 def size(n):
     if n is None:
         return ""
@@ -197,6 +207,12 @@ def panel(app):
             f'<a href="{esc(r["url"])}"{gh if r["page"] else ""} title="{esc(tip)}" data-umami-event="download" '
             f'{track} data-umami-event-platform="{esc(d["label"])}">'
             f'{esc(d["label"])}{f" {oldest.group()}" if oldest else ""}</a>'
+        )
+    # Only next to an Android button: with no release yet, there is nothing for Fonte to install.
+    if fonte(app) and any(d["label"] == "Android" for d, _ in downloads):
+        links += (
+            f'<a href="{esc(fonte(app))}" class="fonte" title="Install with Fonte, and get the updates" '
+            f'data-umami-event="fonte" {track}>{use("fonte", "fi")}Fonte</a>'
         )
     if app.get("zapstore"):
         links += f'<a href="{esc(zapstore(app))}" class="zap" data-umami-event="zapstore" {track}>Zapstore</a>'
@@ -283,6 +299,8 @@ def llms(site, apps):
         lines.append(f"- [{app['name']}](https://github.com/{app['repo']}): {app['noun']} for "
                      f"{', '.join(app['platforms'])}, {app['license']}. {app['line']} {app['text']}")
         lines += [f"  - {p}" for p in app.get("points", [])]
+        if fonte(app):
+            lines.append(f"  - Add to Fonte: {fonte(app)}")
         if app.get("zapstore"):
             lines.append(f"  - On Zapstore: {zapstore(app)}")
         if app.get("note"):

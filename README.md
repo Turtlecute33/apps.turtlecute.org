@@ -26,7 +26,7 @@ color = "#3F51B5"             # underline, panel tint, picture background
 backdrop = "#1E1E2E"          # optional: picture background, if not `color`
 line = "Email for Android that arrives in seconds, without Google."   # the lead: what it is, one sentence
 text = "Plico works with any email account that has IMAP ..."   # 1-2 sentences for a visitor who knows nothing
-points = ["Blocks email trackers", "Spots fake senders and links", "Tiny: 4.1 MB"]   # optional: short pitches, a few words each
+points = ["Blocks email trackers", "Spots fake senders and links", "Tiny: 4.2 MB"]   # optional: short pitches, a few words each
 note = "Not made by …"         # optional: small print at the foot of the close-up
 platforms = ["Android 15+"]        # in the label; the oldest version ("15+") goes on the button
 license = "GPL-3.0"
@@ -44,7 +44,12 @@ The build gets the version, size and link of each download from the newest relea
 matching asset (pre-releases too). `repo` can be a list: the first repo with a match wins (MegaGlass:
 the new repo, then the archived one). When no release has a matching asset yet, the close-up shows
 no button for it. An APK is not a download from this site: its button opens the GitHub release, next to
-the Zapstore button.
+the Fonte button and the Zapstore button.
+
+Each app with an Android download also gets a Fonte button, with no field in `app.toml`. It opens the add
+page of Fonte (`fonte.turtlecute.org/add/#` and the repo of the Android download), and Fonte installs the
+app and keeps it up to date. The button has the Fonte icon from the sprite, the same mark as the "Get it on
+Fonte" badge in the app READMEs. Fonte itself gets no button.
 
 ## Build
 
@@ -97,6 +102,7 @@ so a new app release shows on the site within a day.
   |---|---|---|
   | `open-app` | `app` | a square on the wall |
   | `download` | `app`, `platform` | a download button in a close-up (Android: the GitHub release) |
+  | `fonte` | `app` | the Fonte button in a close-up |
   | `zapstore` | `app` | the Zapstore button in a close-up |
   | `open-about` | | the turtle square, or "Built by" in the header |
   | `link` | `to` | a link in the about close-up |

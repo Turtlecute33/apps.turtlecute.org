@@ -8,7 +8,7 @@ text = "Plico works with any email account that has IMAP, such as Gmail, Outlook
 points = [  # short pitches, a few words each
   "Blocks email trackers",
   "Spots fake senders and links",
-  "Tiny: 4.1 MB",
+  "Tiny: 4.2 MB",
 ]
 platforms = ["Android 15+"]
 license = "GPL-3.0"

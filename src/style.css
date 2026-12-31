@@ -459,7 +459,9 @@ body { margin: 0; font: 400 1rem/1.45 R, Georgia, serif; font-synthesis: none; }
 }
 
 .get a::after { content: "↓"; }
-.get a.zap::after, .get a.gh::after { content: "↗"; }
+.get a.zap::after, .get a.gh::after, .get a.fonte::after { content: "↗"; }
+/* The Fonte button has the icon of the app, the same mark as the "Get it on Fonte" badge in the READMEs. */
+.get .fi { align-self: center; flex: none; width: 1.5em; height: 1.5em; margin: -.25em -.1em -.25em -.3em; }
 .get a:hover, .get a:focus-visible { background: color-mix(in oklab, var(--c) 12%, transparent); box-shadow: 0 0 0 1px var(--c) inset; outline: 0; }
 .get a:first-child { background: var(--ink); color: var(--paper); box-shadow: none; }
 .get a:first-child:hover, .get a:first-child:focus-visible { background: var(--c); color: #fff; }
